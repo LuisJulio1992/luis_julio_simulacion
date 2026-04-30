@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Rolex International - Ecommerce</title>
+  
+  <!-- 1. Hoja de estilos de n8n -->
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+  <!-- 2. Estilos unificados -->
+  <style>
+    /* =========================================
+       ESTILOS DEL CHAT (N8N)
+       ========================================= */
+    :root {
+      /* 🎨 Rolex Premium Palette */
+      --chat--color-primary: #0a0a0a;        /* negro profundo */
+      --chat--color-secondary: #a88c3f;      /* dorado más elegante */
+      --chat--color-background: #ffffff;
+      --chat--color-font: #1a1a1a;
+
+      /* UI */
+      --chat--border-radius: 10px;
+      --chat--spacing: 10px;
+
+      /* Mensajes */
+      --chat--message--user--background: #0a0a0a;
+      --chat--message--user--color: #ffffff;
+      --chat--message--bot--background: #f9f9f9;
+      --chat--message--bot--color: #111111;
+    }
+
+    .chat-window {
+      box-shadow: 0 15px 60px rgba(0,0,0,0.25) !important;
+      border: 1px solid #eeeeee !important;
+      border-radius: 12px !important;
+    }
+
+    .chat-header {
+      background: #0a0a0a !important;
+      color: #a88c3f !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.6px !important;
+      border-bottom: 1px solid rgba(168,140,63,0.25) !important;
+    }
+
+    .chat-input textarea {
+      border-radius: 6px !important;
+      border: 1px solid #e6e6e6 !important;
+      background: #ffffff !important;
+    }
+
+    .chat-footer-button {
+      background: #a88c3f !important;
+      border-radius: 6px !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .chat-footer-button:hover {
+      background: #8f7634 !important;
+      transform: scale(1.04) !important;
+    }
+
+    /* =========================================
+       ESTILOS DEL ECOMMERCE (LAYOUT Y CARRITO)
+       ========================================= */
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f8f9fa; /* Un fondo gris muy claro para un look limpio */
+      color: #333;
+      padding: 20px;
+      text-align: center;
+      margin: 0;
+    }
+
+    h1 {
+      color: #006039; /* Verde clásico de Rolex */
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-family: "Times New Roman", Times, serif; /* Toque clásico para el título */
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      margin-top: 0;
+      color: #666;
+    }
+
+    .main-header { 
+      padding: 20px; 
+      background: #ffffff; 
+      text-align: center; 
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+    }
+
+    .container { 
+      display: flex; 
+      gap: 20px; 
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .catalog { 
+      flex: 2; 
+    }
+
+    .carrito-wrapper { 
+      flex: 1; 
+    }
+
+    .producto {
+      border: 1px solid #e0e0e0;
+      background: white;
+      border-radius: 4px; /* Bordes menos redondeados para mayor elegancia */
+      padding: 15px;
+      margin: 10px;
+      display: inline-block;
+      width: 220px;
+      vertical-align: top;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Sombra muy sutil */
+      transition: transform 0.2s ease-in-out;
+      text-align: center;
+    }
+
+    .producto:hover {
+      transform: translateY(-5px); /* Pequeño efecto de elevación al pasar el mouse */
+    }
+
+    .producto img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+    
+    .producto h3 {
+      font-size: 1rem;
+      margin: 10px 0;
+    }
+
+    .producto button,
+    .carrito button {
+      background-color: #006039; /* Verde Rolex */
+      border: 1px solid #006039;
+      color: white;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      width: 100%;
+    }
+
+    .producto button:hover,
+    .carrito button:hover {
+      background-color: #004b2c; /* Verde más oscuro al interactuar */
+    }
+
+    .carrito {
+      padding: 20px;
+      background: #fff;
+      border-radius: 4px;
+      border: 1px solid #e0e0e0;
+      text-align: left;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 20px;
+    }
+
+    .carrito h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .cart-list {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+
+    .cart-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.9rem;
+    }
+
+    .total-display {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    /* Cambiamos el botón rojo genérico por un dorado característico de la marca */
+    .carrito button.vaciar {
+      background-color: #A37E2C; /* Dorado Rolex */
+      border: 1px solid #A37E2C;
+      color: white;
+      margin-top: 15px;
+    }
+
+    .carrito button.vaciar:hover {
+      background-color: #8a6a25; /* Dorado oscurecido */
+      border-color: #8a6a25;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="logo-area">
+      <h1>👑 Rolex International</h1>
+      <p class="subtitle">Official Ecommerce</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="catalog">
+      <div id="productos" class="product-grid">
+        <!-- Los productos se inyectan aquí vía JS -->
+      </div>
+    </section>
+
+    <aside class="carrito-wrapper">
+      <div class="carrito">
+        <header class="carrito-header">
+          <h2>🧾 Carrito de Compras (0)</h2>
+        </header>
+        
+        <ul id="lista-carrito" class="cart-list"></ul>
+        
+        <footer class="carrito-footer">
+          <div class="total-display">
+            <strong>Total a pagar:</strong>
+            <span class="currency">$<span id="total">0.00</span></span>
+          </div>
+          <div class="cart-buttons">
+            <button class="vaciar" onclick="vaciarCarrito()">
+              🧼 Vaciar Carrito
+            </button>
+          </div>
+        </footer>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 3. Inicialización del Chat de n8n -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      webhookUrl: 'https://julix.app.n8n.cloud/webhook/b567d98b-aabb-4963-b0f8-6b1e8b5f8959/chat',
+      mode: 'window',
+      showWelcomeScreen: true,
+
+      initialMessages: [
+        "👑 Bienvenido a Rolex International",
+        "Soy tu asesor de relojes de lujo. ¿Buscas elegancia, deporte o inversión?"
+      ],
+
+      i18n: {
+        es: {
+          title: "Rolex International",
+          subtitle: "Elegancia atemporal",
+          inputPlaceholder: "Escribe tu consulta...",
+          getStarted: "Entrar",
+          footer: "Luxury Experience"
+        },
+        en: {
+          title: "Rolex International",
+          subtitle: "Timeless Luxury",
+          inputPlaceholder: "Type your request...",
+          getStarted: "Enter",
+          footer: "Luxury Experience"
+        }
+      }
+    });
+  </script>
+
+  <!-- 4. Lógica del Ecommerce (Productos y Carrito) -->
+  <script>
+    const productos = [
+      {
+        id: 1,
+        nombre: "Rolex Submariner Date",
+        precio: 10200.00,
+        imagen: "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7/c_limit,w_1920/v1/catalogue/2025/upright-c/m126610ln-0001"
+      },
+      {
+        id: 2,
+        nombre: "Rolex Cosmograph Daytona",
+        precio: 15100.00,
+        imagen: "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7/c_limit,w_1920/v1/catalogue/2025/upright-c/m126500ln-0001"
+      },
+      {
+        id: 3,
+        nombre: "Rolex Datejust 41",
+        precio: 8100.00,
+        imagen: "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7/c_limit,w_1920/v1/catalogue/2025/upright-c/m126334-0001"
+      },
+      {
+        id: 4,
+        nombre: "Rolex GMT-Master II",
+        precio: 10700.00,
+        imagen: "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7/c_limit,w_1920/v1/catalogue/2025/upright-c/m126710blro-0001"
+      },
+      {
+        id: 5,
+        nombre: "Rolex Explorer II",
+        precio: 9500.00,
+        imagen: "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7/c_limit,w_1920/v1/catalogue/2025/upright-c/m226570-0001"
+      }
+    ];
+
+    const carrito = [];
+
+    const contenedorProductos = document.getElementById("productos");
+    const listaCarrito = document.getElementById("lista-carrito");
+    const totalCarrito = document.getElementById("total");
+
+    function mostrarProductos() {
+      productos.forEach(prod => {
+        const div = document.createElement("div");
+        div.className = "producto";
+        div.innerHTML = `
+          <img src="${prod.imagen}" alt="${prod.nombre}">
+          <h3>${prod.nombre}</h3>
+          <p>Precio: $${prod.precio.toFixed(2)}</p>
+          <button onclick="agregarAlCarrito(${prod.id})">Agregar al carrito</button>
+        `;
+        contenedorProductos.appendChild(div);
+      });
+    }
+
+    function agregarAlCarrito(id) {
+      const productoExistente = carrito.find(p => p.id === id);
+      if (productoExistente) {
+        productoExistente.cantidad++;
+      } else {
+        const producto = productos.find(p => p.id === id);
+        carrito.push({ ...producto, cantidad: 1 });
+      }
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      listaCarrito.innerHTML = "";
+      let total = 0;
+      let totalItems = 0;
+
+      carrito.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.nombre} x${item.cantidad} - $${(item.precio * item.cantidad).toFixed(2)}`;
+        listaCarrito.appendChild(li);
+        total += item.precio * item.cantidad;
+        totalItems += item.cantidad;
+      });
+
+      totalCarrito.textContent = total.toFixed(2);
+      actualizarTituloCarrito(totalItems);
+    }
+
+    function actualizarTituloCarrito(cantidad) {
+      const titulo = document.querySelector(".carrito h2");
+      titulo.textContent = `🧾 Carrito de Compras (${cantidad})`;
+    }
+
+    function vaciarCarrito() {
+      if (confirm("¿Estás seguro de que quieres vaciar el carrito?")) {
+        carrito.length = 0;
+        actualizarCarrito();
+      }
+    }
+
+    function finalizarCompra() {
+      if (carrito.length === 0) {
+        alert("El carrito está vacío. Agrega productos antes de finalizar la compra.");
+        return;
+      }
+
+      alert("🎉 ¡Gracias por tu compra! En breve recibirás un correo de confirmación.");
+      carrito.length = 0;
+      actualizarCarrito();
+    }
+
+    // Insertar el botón de finalizar compra dinámicamente
+    const botonFinalizar = document.createElement("button");
+    botonFinalizar.textContent = "✅ Finalizar Compra";
+    botonFinalizar.style.backgroundColor = "#007bff";
+    botonFinalizar.style.marginTop = "10px";
+    botonFinalizar.style.color = "white";
+    botonFinalizar.style.padding = "10px";
+    botonFinalizar.style.borderRadius = "2px";
+    botonFinalizar.style.border = "none";
+    botonFinalizar.style.width = "100%";
+    botonFinalizar.onclick = finalizarCompra;
+
+    // Efecto hover para el botón final
+    botonFinalizar.onmouseover = function() { this.style.backgroundColor = '#0056b3'; }
+    botonFinalizar.onmouseout = function() { this.style.backgroundColor = '#007bff'; }
+
+    document.querySelector(".carrito-footer").appendChild(botonFinalizar);
+
+    // Inicializar la vista
+    mostrarProductos();
+  </script>
+</body>
+</html>
